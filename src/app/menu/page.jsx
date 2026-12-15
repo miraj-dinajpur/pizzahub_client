@@ -1,0 +1,77 @@
+"use client";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Search } from "lucide-react";
+import { api } from "@/lib/api";
+import MenuCard from "@/components/MenuCard";
+import { Spinner, EmptyState, btnGhost, inputCls } from "@/components/ui/controls";
+
+const CATEGORIES = ["", "Classic Pizzas", "Vegetarian Pizzas", "Meat Lovers", "Specialty / Gourmet Pizzas", "Sides & Appetizers", "Beverages & Desserts"];
+
+function Browse() {
+  const params = useSearchParams();
+  const [items, setItems] = useState(null);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState(params.get("category") || "");
+  const [location, setLocation] = useState("");
+  const [sort, setSort] = useState("newest");
+  const [locations, setLocations] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
+
+  useEffect(() => { api("/api/menu/locations").then((d) => setLocations(d.locations)).catch(() => {}); }, []);
+
+  useEffect(() => {
+    setItems(null); setError("");
+    const q = new URLSearchParams({ page, limit: 12, sort });
+    if (search) q.set("search", search);
+    if (category) q.set("category", category);
+    if (location) q.set("location", location);
+    api(`/api/menu?${q}`).then((d) => { setItems(d.items); setPages(d.pages || 1); }).catch((e) => setError(e.message));
+  }, [search, category, location, sort, page]);
+
+  const reset = () => { setSearch(""); setCategory(""); setLocation(""); setSort("newest"); setPage(1); };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <h1 className="font-display text-4xl font-extrabold">Browse Menu</h1>
+      <p className="opacity-70 mt-1">Approved, active items from local vendors.</p>
+
+      <div className="mt-8 grid gap-3 md:grid-cols-[1fr_220px_220px_200px] items-center">
+        <label className="relative">
+          <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
+          <input className={`${inputCls} pl-10`} placeholder="Search by name…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+        </label>
+        <select className={inputCls} value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}>
+          {CATEGORIES.map((c) => <option key={c} value={c}>{c || "All categories"}</option>)}
+        </select>
+        <select className={inputCls} value={location} onChange={(e) => { setLocation(e.target.value); setPage(1); }}>
+          <option value="">All locations</option>
+          {locations.map((l) => <option key={l} value={l}>{l}</option>)}
+        </select>
+        <select className={inputCls} value={sort} onChange={(e) => setSort(e.target.value)}>
+          <option value="newest">Newest first</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+        </select>
+      </div>
+
+      <div className="mt-8">
+        {error ? <EmptyState title="Couldn't load the menu" hint={error} action={<button onClick={reset} className={`${btnGhost} mt-4`}>Clear filters</button>} />
+          : !items ? <Spinner label="Loading the menu…" />
+          : items.length === 0 ? <EmptyState title="No pizzas match those filters" hint="Try a different search, category or location." action={<button onClick={reset} className={`${btnGhost} mt-4`}>Clear filters</button>} />
+          : <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{items.map((it) => <MenuCard key={it._id} item={it} />)}</div>}
+      </div>
+
+      {pages > 1 && (
+        <div className="flex items-center justify-center gap-3 mt-10">
+          <button className={btnGhost} disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+          <span className="text-sm font-semibold">Page {page} of {pages}</span>
+          <button className={btnGhost} disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button>
+        </div>
+      )}
+    </div>
+  );
+}
+export default function Page() { return <Suspense><Browse /></Suspense>; }
