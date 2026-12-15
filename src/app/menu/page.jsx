@@ -55,14 +55,14 @@ function Browse() {
           <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
           <input className={`${inputCls} pl-10`} placeholder="Search by name…" value={searchInput} onChange={(e) => { setSearchInput(e.target.value); setPage(1); }} />
         </label>
-        <select className={inputCls} value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}>
+        <select aria-label="Filter by category" className={inputCls} value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}>
           {CATEGORIES.map((c) => <option key={c} value={c}>{c || "All categories"}</option>)}
         </select>
-        <select className={inputCls} value={location} onChange={(e) => { setLocation(e.target.value); setPage(1); }}>
+        <select aria-label="Filter by location" className={inputCls} value={location} onChange={(e) => { setLocation(e.target.value); setPage(1); }}>
           <option value="">All locations</option>
           {locations.map((l) => <option key={l} value={l}>{l}</option>)}
         </select>
-        <select className={inputCls} value={sort} onChange={(e) => setSort(e.target.value)}>
+        <select aria-label="Sort menu items" className={inputCls} value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="newest">Newest first</option>
           <option value="price_asc">Price: low to high</option>
           <option value="price_desc">Price: high to low</option>

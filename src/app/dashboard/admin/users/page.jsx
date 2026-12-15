@@ -27,7 +27,7 @@ export default function Page() {
       <h1 className="font-display text-3xl font-extrabold">Manage Users</h1>
       <div className="grid sm:grid-cols-[1fr_180px_180px] gap-3 mt-6">
         <input className={inputCls} placeholder="Search by name or email…" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className={inputCls} value={role} onChange={(e) => setRole(e.target.value)}>
+        <select aria-label="Filter by role" className={inputCls} value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="">All roles</option><option value="customer">Customer</option><option value="vendor">Vendor</option><option value="admin">Admin</option>
         </select>
         <select className={inputCls} value={plan} onChange={(e) => setPlan(e.target.value)} aria-label="Filter by plan">

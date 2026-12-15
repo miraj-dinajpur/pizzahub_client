@@ -30,7 +30,7 @@ export default function Page() {
       <p className="text-sm opacity-70 mt-1">Approve pending submissions. Only approved + active items appear on the public menu.</p>
       <div className="grid sm:grid-cols-[1fr_200px] gap-3 mt-6">
         <input className={inputCls} placeholder="Search item name…" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className={inputCls} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <select aria-label="Filter by item status" className={inputCls} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">All statuses</option><option>pending</option><option>approved</option><option>rejected</option><option>inactive</option>
         </select>
       </div>
