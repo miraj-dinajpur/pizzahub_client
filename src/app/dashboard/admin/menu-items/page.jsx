@@ -36,8 +36,8 @@ export default function Page() {
       </div>
       {items.length === 0 ? <div className="mt-6"><EmptyState title="No items found" hint="Nothing matches this filter." /></div> : (
         <div className="mt-6 space-y-4">{items.map((it) => (
-          <div key={it._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-4 flex flex-wrap gap-4 items-start">
-            <img src={it.images?.[0]} alt="" className="w-20 h-20 rounded-2xl object-cover" />
+          <div key={it._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-4 flex flex-wrap gap-4 items-start">
+            <img src={it.images?.[0]} alt="" className="w-20 h-20 rounded-none object-cover" />
             <div className="flex-1 min-w-[220px]">
               <div className="flex items-center gap-2 flex-wrap"><h3 className="font-display font-bold">{it.itemName}</h3><span className={badgeCls(it.status)}>{it.status}</span></div>
               <p className="text-sm opacity-70 mt-1">{it.category} · {money(it.price)} · {it.location}</p>

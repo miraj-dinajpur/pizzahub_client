@@ -20,9 +20,9 @@ export default function Page() {
       <h1 className="font-display text-3xl font-extrabold">My Orders</h1>
       {orders.length === 0 ? <div className="mt-6"><EmptyState title="No orders yet" hint="Browse the menu and place your first order." /></div> : (
         <div className="mt-6 space-y-4">{orders.map((o) => (
-          <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-5">
+          <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-5">
             <div className="flex flex-wrap gap-4">
-              <img src={o.item?.images?.[0]} alt="" className="w-20 h-20 rounded-2xl object-cover" />
+              <img src={o.item?.images?.[0]} alt="" className="w-20 h-20 rounded-none object-cover" />
               <div className="flex-1 min-w-[200px]">
                 <div className="flex items-center gap-3 flex-wrap"><h3 className="font-display font-bold">{o.item?.itemName}</h3><span className={badgeCls(o.status)}>{o.status}</span></div>
                 <p className="text-sm opacity-75 mt-1">{o.vendor?.businessName || o.vendor?.name} · {o.item?.location}</p>
@@ -32,7 +32,7 @@ export default function Page() {
                 <OrderTimeline status={o.status} />
                 <button onClick={() => setExpanded(expanded === o._id ? null : o._id)} className="mt-2 text-xs font-bold text-tomato">{expanded === o._id ? "Hide details" : "Order details"}</button>
                 {expanded === o._id && (
-                  <div className="mt-2 text-sm bg-orange-50 dark:bg-white/5 rounded-2xl p-3 space-y-1">
+                  <div className="mt-2 text-sm bg-orange-50 dark:bg-white/5 rounded-none p-3 space-y-1">
                     <p><b>Vendor:</b> {o.vendor?.businessName || o.vendor?.name}{o.vendor?.email ? ` · ${o.vendor.email}` : ""}</p>
                     <p><b>Delivery date:</b> {o.deliveryDate}</p>
                     <p><b>Address:</b> {o.deliveryAddress}</p>

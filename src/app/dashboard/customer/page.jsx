@@ -25,7 +25,7 @@ export default function Page() {
         <div className="flex items-center justify-between"><h2 className="font-display text-xl font-bold">Recent orders</h2><Link href="/dashboard/customer/my-orders" className={`${btnGhost} !py-1.5 !px-4 text-xs`}>View all</Link></div>
         {orders.length === 0 ? <p className="opacity-60 text-sm mt-4">No orders yet. Your first pizza is waiting in the <Link href="/menu" className="text-tomato font-semibold">menu</Link>.</p> : (
           <div className="mt-4 space-y-3">{orders.map((o) => (
-            <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-2xl p-4 flex items-center gap-4">
+            <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-4 flex items-center gap-4">
               <img src={o.item?.images?.[0]} alt="" className="w-14 h-14 rounded-xl object-cover" />
               <div className="flex-1 min-w-0"><p className="font-semibold truncate">{o.item?.itemName}</p><p className="text-xs opacity-60">{o.vendor?.businessName || o.vendor?.name} · {fmtDate(o.createdAt)}</p></div>
               <span className={badgeCls(o.status)}>{o.status}</span>

@@ -39,7 +39,7 @@ export default function Page() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white dark:bg-[#2c1a10] rounded-3xl border border-orange-900/10 p-7">
+      <div className="bg-white dark:bg-[#2c1a10] rounded-none border border-orange-900/10 p-7">
         <h1 className="font-display text-3xl font-extrabold">Sign Up</h1>
         <p className="text-sm opacity-70 mt-1">Customers order. Vendors run their pizzeria. Admins are assigned securely.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">

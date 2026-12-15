@@ -25,7 +25,7 @@ export default function Page() {
         <StatCard label="Pending menu items" value={stats.pendingItems} />
         <StatCard label="Total transactions" value={stats.transactions} />
       </div>
-      <div className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-5 mt-8">
+      <div className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-5 mt-8">
         <h3 className="font-display font-bold mb-4">Platform at a glance</h3>
         <ResponsiveContainer width="100%" height={280}><BarChart data={data}><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis allowDecimals={false} /><Tooltip /><Bar dataKey="value" fill="#e8871e" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer>
       </div>

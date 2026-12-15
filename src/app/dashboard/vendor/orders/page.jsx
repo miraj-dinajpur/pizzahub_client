@@ -20,9 +20,9 @@ export default function Page() {
       <div className="flex gap-2 mt-4 flex-wrap">{["all", "pending", "accepted", "rejected", "cancelled"].map((f) => <button key={f} onClick={() => setFilter(f)} className={`px-4 py-1.5 rounded-full text-sm font-semibold capitalize ${filter === f ? "bg-tomato text-white" : "border border-orange-900/20 hover:bg-orange-100 dark:hover:bg-white/10"}`}>{f === "all" ? "All" : f}</button>)}</div>
       {orders.length === 0 ? <div className="mt-6"><EmptyState title="No orders yet" hint="When customers order your pizzas, they'll appear here." /></div> : (
         <div className="mt-6 space-y-4">{orders.filter((o) => filter === "all" || o.status === filter).map((o) => (
-          <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-5">
+          <div key={o._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-5">
             <div className="flex flex-wrap gap-4">
-              <img src={o.item?.images?.[0]} alt="" className="w-20 h-20 rounded-2xl object-cover" />
+              <img src={o.item?.images?.[0]} alt="" className="w-20 h-20 rounded-none object-cover" />
               <div className="flex-1 min-w-[220px]">
                 <div className="flex items-center gap-2 flex-wrap"><h3 className="font-display font-bold">{o.item?.itemName}</h3><span className={badgeCls(o.status)}>{o.status}</span></div>
                 <p className="text-sm opacity-75 mt-1">Customer: <b>{o.customer?.name}</b> ({o.customer?.email})</p>

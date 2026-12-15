@@ -35,9 +35,9 @@ export default function Page() {
       <h1 className="font-display text-3xl font-extrabold">My Menu Items</h1>
       {items.length === 0 ? <div className="mt-6"><EmptyState title="No menu items yet" hint="Add your first pizza — it goes live after admin approval." /></div> : (
         <div className="mt-6 space-y-4">{items.map((it) => (
-          <div key={it._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-4">
+          <div key={it._id} className="bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-4">
             <div className="flex flex-wrap gap-4 items-start">
-              <img src={it.images?.[0]} alt="" className="w-24 h-24 rounded-2xl object-cover" />
+              <img src={it.images?.[0]} alt="" className="w-24 h-24 rounded-none object-cover" />
               <div className="flex-1 min-w-[200px]">
                 <div className="flex items-center gap-2 flex-wrap"><h3 className="font-display font-bold">{it.itemName}</h3><span className={badgeCls(it.status)}>{it.status}</span>{it.isActive === false && <span className={badgeCls("inactive")}>inactive</span>}</div>
                 <p className="text-sm opacity-70 mt-1">{it.category} · {money(it.price)} · {it.location}</p>

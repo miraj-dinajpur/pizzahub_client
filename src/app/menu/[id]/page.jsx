@@ -51,11 +51,11 @@ export default function ItemDetails({ params }) {
       <Link href="/menu" className="text-sm font-semibold text-tomato">← Back to menu</Link>
       <div className="grid md:grid-cols-2 gap-10 mt-6">
         <div>
-          <div className="rounded-3xl overflow-hidden border border-orange-900/10">
+          <div className="rounded-none overflow-hidden border border-orange-900/10">
             <img src={item.images?.[0]} alt={item.itemName} className="w-full h-96 object-cover" />
           </div>
           {item.images?.length > 1 && (
-            <div className="grid grid-cols-3 gap-3 mt-3">{item.images.slice(1, 4).map((src, i) => <img key={i} src={src} alt="" className="rounded-2xl h-28 w-full object-cover" />)}</div>
+            <div className="grid grid-cols-3 gap-3 mt-3">{item.images.slice(1, 4).map((src, i) => <img key={i} src={src} alt="" className="rounded-none h-28 w-full object-cover" />)}</div>
           )}
         </div>
         <div>
@@ -71,11 +71,11 @@ export default function ItemDetails({ params }) {
           <p className="font-display text-4xl font-extrabold mt-6">{money(item.price)}</p>
 
           {!canOrder ? (
-            <p className="mt-6 text-sm bg-orange-100 dark:bg-white/10 rounded-2xl px-4 py-3">{role === "admin" ? "Admins manage the platform and can't place customer orders." : "Vendors can't order items here. Sign in with a customer account to order."}</p>
+            <p className="mt-6 text-sm bg-orange-100 dark:bg-white/10 rounded-none px-4 py-3">{role === "admin" ? "Admins manage the platform and can't place customer orders." : "Vendors can't order items here. Sign in with a customer account to order."}</p>
           ) : !showForm ? (
             <button onClick={() => session?.user ? setShowForm(true) : router.push(`/signin?redirect=/menu/${id}`)} className={`${btnPrimary} mt-6 px-8 py-3.5`}>Order Now</button>
           ) : (
-            <form onSubmit={placeOrder} className="mt-6 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-6 space-y-4">
+            <form onSubmit={placeOrder} className="mt-6 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-6 space-y-4">
               <h3 className="font-display font-bold text-lg">Place your order</h3>
               <div><label className="text-sm font-semibold">Delivery date</label><input className={`${inputCls} mt-1`} type="date" required min={today} value={date} onChange={(e) => setDate(e.target.value)} /></div>
               <div><label className="text-sm font-semibold">Delivery address</label><input className={`${inputCls} mt-1`} required placeholder="House, road, area…" value={address} onChange={(e) => setAddress(e.target.value)} /></div>

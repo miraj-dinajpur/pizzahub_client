@@ -37,8 +37,8 @@ export default function Page() {
     <div className="max-w-2xl">
       <h1 className="font-display text-3xl font-extrabold">Add Menu Item</h1>
       <p className="text-sm opacity-70 mt-1">New items start as <b>Pending</b> until an admin approves them.</p>
-      {limitHit && <div className="mt-5 bg-amber-100 dark:bg-amber-500/15 border border-amber-600/30 rounded-2xl p-4 text-sm">Your free plan has 3 active items. <Link href="/dashboard/vendor/subscription" className="font-bold text-tomato">Upgrade to Premium</Link> for unlimited items.</div>}
-      <form onSubmit={submit} className="mt-6 space-y-4 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-6">
+      {limitHit && <div className="mt-5 bg-amber-100 dark:bg-amber-500/15 border border-amber-600/30 rounded-none p-4 text-sm">Your free plan has 3 active items. <Link href="/dashboard/vendor/subscription" className="font-bold text-tomato">Upgrade to Premium</Link> for unlimited items.</div>}
+      <form onSubmit={submit} className="mt-6 space-y-4 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-6">
         <div><label className="text-sm font-semibold">Item name</label><input className={`${inputCls} mt-1`} required value={form.itemName} onChange={set("itemName")} placeholder="e.g. Pepperoni Blaze" /></div>
         <div><label className="text-sm font-semibold">Category</label><select className={`${inputCls} mt-1`} value={form.category} onChange={set("category")}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></div>
         <div><label className="text-sm font-semibold">Description</label><textarea className={`${inputCls} mt-1`} required rows={3} value={form.description} onChange={set("description")} /></div>

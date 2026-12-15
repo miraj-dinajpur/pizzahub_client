@@ -35,7 +35,7 @@ export default function Page() {
         </select>
       </div>
       {users.length === 0 ? <div className="mt-6"><EmptyState title="No users found" hint="Try a different search or filter." /></div> : (
-        <div className="mt-6 overflow-x-auto bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl">
+        <div className="mt-6 overflow-x-auto bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none">
           <table className="w-full text-sm min-w-[720px]">
             <thead><tr className="text-left border-b border-orange-900/10"><th className="p-4">User</th><th>Email</th><th>Role</th><th>Plan</th><th>Joined</th><th>Status</th><th /></tr></thead>
             <tbody>{users.map((u) => (

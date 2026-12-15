@@ -13,7 +13,7 @@ export default function Page() {
       <h1 className="font-display text-3xl font-extrabold">Transactions</h1>
       <p className="text-sm opacity-70 mt-1">Vendor Premium payments. These records are read-only — Premium is activated by verified Stripe webhooks only.</p>
       {txs.length === 0 ? <div className="mt-6"><EmptyState title="No transactions yet" hint="Payments will appear here after a vendor upgrades." /></div> : (
-        <div className="mt-6 overflow-x-auto bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl">
+        <div className="mt-6 overflow-x-auto bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none">
           <table className="w-full text-sm min-w-[760px]">
             <thead><tr className="text-left border-b border-orange-900/10"><th className="p-4">Vendor</th><th>Plan</th><th>Amount</th><th>Status</th><th>Stripe session</th><th>Date</th></tr></thead>
             <tbody>{txs.map((t) => (
