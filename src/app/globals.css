@@ -3,21 +3,65 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-oven: #2a1710;
-  --color-tomato: #c0392b;
-  --color-tomato-dark: #96281b;
-  --color-amber-brand: #e8871e;
-  --color-cream: #fff6e9;
+  --color-oven: #211009;
+  --color-ember: #170a05;
+  --color-tomato: #bc331f;
+  --color-tomato-dark: #93260f;
+  --color-amber-brand: #ef8c1d;
+  --color-cream: #fdf3e3;
+  --color-parchment: #f7e8cf;
   --color-basil: #3e7a3a;
   --font-display: "Bricolage Grotesque", sans-serif;
+  --font-serif-accent: "Fraunces", serif;
   --font-body: "Inter", sans-serif;
 }
 
-body { font-family: var(--font-body); background: #fff6e9; color: #2a1710; }
-.dark body { background: #1c0f0a; color: #fdeedd; }
-h1, h2, h3, .font-display { font-family: var(--font-display); }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: #211009;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(239,140,29,.16), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(188,51,31,.10), transparent 55%),
+    #fdf3e3;
+}
+.dark body {
+  color: #fdeedd;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(239,140,29,.14), transparent 60%),
+    radial-gradient(900px 480px at -10% 30%, rgba(188,51,31,.16), transparent 55%),
+    #170a05;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.font-serif-accent { font-family: var(--font-serif-accent); }
+::selection { background: #bc331f; color: #fdf3e3; }
 
-.card-shine { transition: transform .25s ease, box-shadow .25s ease; }
-.card-shine:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(42,23,16,.35); }
+.display-tight { letter-spacing: -0.035em; line-height: 0.98; }
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(253,243,227,.55);
+}
+
+/* Cards: lift + warm shadow, image zoom on hover */
+.card-shine { transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+.card-shine:hover { transform: translateY(-6px); box-shadow: 0 28px 50px -22px rgba(33,16,9,.45); }
+.card-shine img.zoomable { transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.card-shine:hover img.zoomable { transform: scale(1.07); }
+
+/* Price stamp */
+.price-stamp {
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 22px -10px rgba(23,10,5,.55), inset 0 0 0 2px rgba(253,243,227,.35);
+}
+
+/* Marquee strip */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* Dotted leader (menu-board style rows) */
+.dots-leader { border-bottom: 2px dotted rgba(33,16,9,.25); }
+.dark .dots-leader { border-bottom-color: rgba(253,243,227,.25); }
+
 input, select, textarea { outline: none; }
-input:focus, select:focus, textarea:focus { border-color: #e8871e !important; box-shadow: 0 0 0 3px rgba(232,135,30,.25); }
+input:focus, select:focus, textarea:focus { border-color: #ef8c1d !important; box-shadow: 0 0 0 3px rgba(239,140,29,.28); }
