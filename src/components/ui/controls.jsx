@@ -18,5 +18,5 @@ export function EmptyState({ title, hint, action }) {
   return <div className="text-center py-16 px-4 border-2 border-dashed border-orange-900/15 rounded-3xl"><h3 className="font-display text-xl font-bold">{title}</h3><p className="opacity-70 mt-2 text-sm">{hint}</p>{action}</div>;
 }
 export function StatCard({ label, value, sub }) {
-  return <div className="bg-white dark:bg-[#2c1a10] rounded-2xl border border-orange-900/10 p-5"><p className="text-xs uppercase tracking-wide opacity-60 font-semibold">{label}</p><p className="font-display text-3xl font-extrabold mt-1">{value}</p>{sub && <p className="text-xs opacity-60 mt-1">{sub}</p>}</div>;
+  return <div className="relative overflow-hidden bg-white dark:bg-[#26140b] rounded-3xl border border-[#211009]/10 dark:border-white/10 p-5"><span className="absolute left-0 top-0 h-full w-1.5 bg-gradient-to-b from-tomato to-amber-brand" /><p className="text-[11px] uppercase tracking-[0.16em] opacity-60 font-extrabold">{label}</p><p className="font-display display-tight text-4xl font-extrabold mt-1.5 capitalize">{value}</p>{sub && <p className="text-xs opacity-60 mt-1">{sub}</p>}</div>;
 }

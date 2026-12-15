@@ -87,7 +87,7 @@ export default function Home() {
 
       {/* Featured */}
       <section className="max-w-7xl mx-auto px-4 pt-16 pb-8">
-        <SectionHead eyebrow="From the ovens" title="Featured*menu items" serifWord="menu" serifFallback right={<Link href="/menu" className="hidden sm:inline-flex items-center gap-1.5 text-tomato font-bold text-sm hover:gap-2.5 transition-all">See all <ArrowRight size={16} /></Link>} />
+        <SectionHead eyebrow="From the ovens" title="Featured menu items" serifWord="menu" right={<Link href="/menu" className="hidden sm:inline-flex items-center gap-1.5 text-tomato font-bold text-sm hover:gap-2.5 transition-all">See all <ArrowRight size={16} /></Link>} />
         <div className="mt-9">
           {error ? <EmptyState title="Couldn't load the menu" hint={error} action={<button onClick={loadFeatured} className={`${btnGhost} mt-4`}>Try again</button>} /> : !items ? <Spinner label="Firing up the ovens…" /> : items.length === 0 ? <EmptyState title="No featured pizzas yet" hint="Approved items from local vendors will appear here." /> : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{items.map((it, i) => <motion.div key={it._id} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06, duration: 0.5 }}><MenuCard item={it} /></motion.div>)}</div>
@@ -97,7 +97,7 @@ export default function Home() {
 
       {/* Categories */}
       <section className="max-w-7xl mx-auto px-4 py-14">
-        <SectionHead eyebrow="Start anywhere" title="Browse by*craving" serifWord="craving" />
+        <SectionHead eyebrow="Start anywhere" title="Browse by craving" serifWord="craving" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-9">
           {CATEGORIES.map(([name, desc, img], i) => (
             <motion.div key={name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.5 }}>
@@ -116,7 +116,7 @@ export default function Home() {
 
       {/* Why PizzaHub */}
       <section className="max-w-7xl mx-auto px-4 py-14">
-        <SectionHead eyebrow="The PizzaHub promise" title="Why *PizzaHub?*" serifWord="PizzaHub?" />
+        <SectionHead eyebrow="The PizzaHub promise" title="Why PizzaHub?" serifWord="PizzaHub?" />
         <div className="grid md:grid-cols-3 gap-5 mt-9">
           {[
             [Flame, "Wood-fired, never warehouse", "Every vendor is a real local kitchen. Menus are reviewed by admins before they go live — what you see is what's firing."],

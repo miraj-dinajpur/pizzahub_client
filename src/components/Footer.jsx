@@ -7,7 +7,7 @@ const XIcon = () => (
 
 export default function Footer() {
   return (
-    <footer className="bg-oven text-cream mt-16">
+    <footer className="bg-ember text-cream mt-20 border-t-4 border-tomato">
       <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-4">
         <div>
           <div className="flex items-center gap-2 font-display font-extrabold text-xl"><span className="bg-tomato rounded-full p-1.5"><Pizza size={20} /></span> Pizza<span className="text-amber-brand">Hub</span></div>
@@ -39,6 +39,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+      <div className="overflow-hidden leading-none select-none" aria-hidden="true"><p className="font-display font-extrabold text-[16vw] text-center text-white/6 -mb-[4vw]">PIZZAHUB</p></div>
       <div className="border-t border-white/10 py-4 text-center text-xs opacity-70">© {new Date().getFullYear()} PizzaHub. Fresh from local ovens.</div>
     </footer>
   );

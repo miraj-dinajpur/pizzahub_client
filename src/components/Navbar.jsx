@@ -43,10 +43,10 @@ export default function Navbar() {
   const linkCls = (href) => `text-sm font-medium hover:text-tomato ${pathname === href ? "text-tomato" : ""}`;
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/90 dark:bg-[#241209]/90 backdrop-blur border-b border-orange-900/10">
+    <header className="sticky top-0 z-40 bg-cream/85 dark:bg-[#170a05]/85 backdrop-blur-md border-b border-[#211009]/10 dark:border-white/10">
       <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 font-display font-extrabold text-xl text-oven dark:text-cream">
-          <span className="bg-tomato text-white rounded-full p-1.5"><Pizza size={20} /></span>
+          <span className="bg-gradient-to-br from-tomato to-amber-brand text-white rounded-2xl p-2 shadow-md rotate-3"><Pizza size={20} /></span>
           Pizza<span className="text-tomato">Hub</span>
         </Link>
 

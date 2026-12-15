@@ -57,9 +57,9 @@ export default function DashboardLayout({ children }) {
   const logout = async () => { await signOut(); clearJwt(); router.push("/"); };
 
   return (
-    <div className="max-w-[1400px] mx-auto flex min-h-[75vh]">
+    <div className="max-w-[1400px] mx-auto flex min-h-[75vh] md:p-4 gap-4">
       {/* Sidebar */}
-      <aside className={`${open ? "block" : "hidden"} md:block w-72 shrink-0 border-r border-orange-900/10 bg-white/60 dark:bg-white/5 p-5 absolute md:static z-30 h-full md:h-auto`}>
+      <aside className={`${open ? "block" : "hidden"} md:block w-72 shrink-0 md:rounded-[1.75rem] bg-ember text-cream p-5 absolute md:static z-30 h-full md:h-auto shadow-2xl`}>
         <div className="flex items-center gap-3 pb-5 border-b border-orange-900/10">
           {user.image ? <img src={user.image} alt="" className="w-12 h-12 rounded-full object-cover" /> : <span className="w-12 h-12 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold text-lg">{(user.name || "U")[0]}</span>}
           <div className="min-w-0">
@@ -72,14 +72,14 @@ export default function DashboardLayout({ children }) {
           {navs.map(([href, Icon, label]) => {
             const active = href === base ? pathname === href : pathname.startsWith(href);
             return (
-              <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${active ? "bg-tomato text-white" : "hover:bg-orange-100 dark:hover:bg-white/10"}`}>
+              <Link key={href} href={href} onClick={() => setOpen(false)} className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${active ? "bg-gradient-to-r from-tomato to-amber-brand text-white shadow-lg" : "text-cream/80 hover:bg-white/10 hover:text-cream"}`}>
                 <Icon size={18} /> {label}
               </Link>
             );
           })}
-          <button onClick={logout} className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-tomato hover:bg-orange-100 dark:hover:bg-white/10"><LogOut size={18} /> Logout</button>
+          <button onClick={logout} className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-300 hover:bg-white/10"><LogOut size={18} /> Logout</button>
         </nav>
-        <Link href="/" className="block mt-8 text-xs font-semibold opacity-60 hover:opacity-100">← Back to storefront</Link>
+        <Link href="/" className="block mt-8 text-xs font-semibold text-cream/60 hover:text-cream">← Back to storefront</Link>
       </aside>
 
       <section className="flex-1 min-w-0 p-4 md:p-8">
