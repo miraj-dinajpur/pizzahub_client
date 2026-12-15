@@ -12,6 +12,7 @@ function Browse() {
   const params = useSearchParams();
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
+  const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(params.get("category") || "");
   const [location, setLocation] = useState("");
@@ -20,6 +21,7 @@ function Browse() {
   const [page, setPage] = useState(1);
   const [pages, setPages] = useState(1);
 
+  useEffect(() => { const t = setTimeout(() => setSearch(searchInput.trim()), 400); return () => clearTimeout(t); }, [searchInput]);
   useEffect(() => { api("/api/menu/locations").then((d) => setLocations(d.locations)).catch(() => {}); }, []);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ function Browse() {
     api(`/api/menu?${q}`).then((d) => { setItems(d.items); setPages(d.pages || 1); }).catch((e) => setError(e.message));
   }, [search, category, location, sort, page]);
 
-  const reset = () => { setSearch(""); setCategory(""); setLocation(""); setSort("newest"); setPage(1); };
+  const reset = () => { setSearchInput(""); setSearch(""); setCategory(""); setLocation(""); setSort("newest"); setPage(1); };
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
@@ -41,7 +43,7 @@ function Browse() {
       <div className="mt-8 grid gap-3 md:grid-cols-[1fr_220px_220px_200px] items-center">
         <label className="relative">
           <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50" />
-          <input className={`${inputCls} pl-10`} placeholder="Search by name…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+          <input className={`${inputCls} pl-10`} placeholder="Search by name…" value={searchInput} onChange={(e) => { setSearchInput(e.target.value); setPage(1); }} />
         </label>
         <select className={inputCls} value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }}>
           {CATEGORIES.map((c) => <option key={c} value={c}>{c || "All categories"}</option>)}
@@ -59,7 +61,7 @@ function Browse() {
 
       <div className="mt-8">
         {error ? <EmptyState title="Couldn't load the menu" hint={error} action={<button onClick={reset} className={`${btnGhost} mt-4`}>Clear filters</button>} />
-          : !items ? <Spinner label="Loading the menu…" />
+          : !items ? <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Loading menu">{[...Array(6)].map((_, i) => <div key={i} className="animate-pulse bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl overflow-hidden"><div className="h-48 bg-orange-200/60 dark:bg-white/10" /><div className="p-5 space-y-3"><div className="h-3 w-24 bg-orange-200/70 dark:bg-white/10 rounded" /><div className="h-5 w-3/4 bg-orange-200/70 dark:bg-white/10 rounded" /><div className="h-3 w-1/2 bg-orange-200/70 dark:bg-white/10 rounded" /></div></div>)}</div>
           : items.length === 0 ? <EmptyState title="No pizzas match those filters" hint="Try a different search, category or location." action={<button onClick={reset} className={`${btnGhost} mt-4`}>Clear filters</button>} />
           : <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{items.map((it) => <MenuCard key={it._id} item={it} />)}</div>}
       </div>
