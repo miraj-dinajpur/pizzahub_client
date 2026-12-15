@@ -1,0 +1,98 @@
+"use client";
+import Link from "next/link";
+import { useRouter, usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Pizza, Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
+import { useSession, signOut } from "@/lib/auth-client";
+import { api, clearJwt } from "@/lib/api";
+import { useTheme } from "./ThemeProvider";
+
+export default function Navbar() {
+  const { data: session } = useSession();
+  const [user, setUser] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [drop, setDrop] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const { theme, toggle } = useTheme();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!session?.user) { setUser(null); return; }
+    api("/api/users/me").then((d) => setUser(d.user)).catch(() => setUser(session.user));
+  }, [session?.user?.email]);
+
+  const dashHref = user?.role === "admin" ? "/dashboard/admin" : user?.role === "vendor" ? "/dashboard/vendor" : "/dashboard/customer";
+
+  const doLogout = async () => {
+    await signOut();
+    clearJwt();
+    setUser(null);
+    router.push("/");
+    router.refresh();
+  };
+
+  const linkCls = (href) => `text-sm font-medium hover:text-tomato ${pathname === href ? "text-tomato" : ""}`;
+
+  return (
+    <header className="sticky top-0 z-40 bg-cream/90 dark:bg-[#241209]/90 backdrop-blur border-b border-orange-900/10">
+      <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2 font-display font-extrabold text-xl text-oven dark:text-cream">
+          <span className="bg-tomato text-white rounded-full p-1.5"><Pizza size={20} /></span>
+          Pizza<span className="text-tomato">Hub</span>
+        </Link>
+
+        <div className="hidden md:flex items-center gap-6">
+          <Link className={linkCls("/")} href="/">Home</Link>
+          <Link className={linkCls("/menu")} href="/menu">Browse Menu</Link>
+          {user && <Link className={linkCls(dashHref)} href={dashHref}>Dashboard</Link>}
+          <button onClick={toggle} aria-label="Toggle theme" className="p-2 rounded-full hover:bg-orange-100 dark:hover:bg-white/10">
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          {!user ? (
+            <>
+              <Link href="/signin" className="text-sm font-semibold hover:text-tomato">Sign In</Link>
+              <Link href="/signup" className="bg-tomato hover:bg-tomato-dark text-white text-sm font-semibold px-4 py-2 rounded-full">Sign Up</Link>
+            </>
+          ) : (
+            <div className="relative">
+              <button onClick={() => setDrop(!drop)} className="flex items-center gap-2">
+                {user.image ? <img src={user.image} alt="" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold">{(user.name || "U")[0]}</span>}
+                <span className="text-sm font-semibold hidden lg:block">{user.name}</span>
+                <ChevronDown size={16} />
+              </button>
+              {drop && (
+                <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#332016] rounded-xl shadow-xl border border-orange-900/10 p-2 z-50">
+                  <div className="px-3 py-2 border-b border-orange-900/10 mb-1">
+                    <p className="font-semibold text-sm">{user.name}</p>
+                    <p className="text-xs opacity-70">{user.email}</p>
+                    <span className="inline-block mt-1 text-[11px] capitalize bg-orange-100 dark:bg-white/10 px-2 py-0.5 rounded-full">{user.role}{user.subscriptionPlan === "premium" ? " · Premium" : ""}</span>
+                  </div>
+                  <Link href={dashHref} onClick={() => setDrop(false)} className="block px-3 py-2 rounded-lg text-sm hover:bg-orange-50 dark:hover:bg-white/10">Dashboard</Link>
+                  <Link href="/dashboard/profile-settings" onClick={() => setDrop(false)} className="block px-3 py-2 rounded-lg text-sm hover:bg-orange-50 dark:hover:bg-white/10">Profile Settings</Link>
+                  <button onClick={doLogout} className="block w-full text-left px-3 py-2 rounded-lg text-sm text-tomato hover:bg-orange-50 dark:hover:bg-white/10">Logout</button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <button className="md:hidden p-2" onClick={() => setMobile(!mobile)} aria-label="Menu">{mobile ? <X size={22} /> : <Menu size={22} />}</button>
+      </nav>
+      {mobile && (
+        <div className="md:hidden px-4 pb-4 flex flex-col gap-2 bg-cream dark:bg-[#241209]">
+          <Link href="/" onClick={() => setMobile(false)}>Home</Link>
+          <Link href="/menu" onClick={() => setMobile(false)}>Browse Menu</Link>
+          {user ? <>
+            <Link href={dashHref} onClick={() => setMobile(false)}>Dashboard</Link>
+            <Link href="/dashboard/profile-settings" onClick={() => setMobile(false)}>Profile Settings</Link>
+            <button onClick={doLogout} className="text-left text-tomato font-semibold">Logout</button>
+          </> : <>
+            <Link href="/signin" onClick={() => setMobile(false)}>Sign In</Link>
+            <Link href="/signup" onClick={() => setMobile(false)}>Sign Up</Link>
+          </>}
+        </div>
+      )}
+    </header>
+  );
+}
