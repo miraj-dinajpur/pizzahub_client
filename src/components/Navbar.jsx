@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Pizza, Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
+import { Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
 import { useSession, signOut } from "@/lib/auth-client";
 import { api, clearJwt } from "@/lib/api";
 import { useTheme } from "./ThemeProvider";
@@ -43,34 +43,35 @@ export default function Navbar() {
   const linkCls = (href) => `text-sm font-medium hover:text-tomato ${pathname === href ? "text-tomato" : ""}`;
 
   return (
-    <header className="sticky top-0 z-40 bg-cream/85 dark:bg-[#170a05]/85 backdrop-blur-md border-b border-[#211009]/10 dark:border-white/10">
-      <nav className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 font-display font-extrabold text-xl text-oven dark:text-cream">
-          <span className="bg-gradient-to-br from-tomato to-amber-brand text-white rounded-2xl p-2 shadow-md rotate-3"><Pizza size={20} /></span>
-          Pizza<span className="text-tomato">Hub</span>
+    <header className="sticky top-0 z-40">
+      <div className="bg-ink text-paper text-[11px] font-bold uppercase tracking-[0.2em]"><div className="max-w-7xl mx-auto px-4 h-8 flex items-center justify-between"><span>Est. your neighbourhood</span><span className="hidden sm:block text-saffron">Wood-fired · Admin approved · Ordered ahead</span></div></div>
+      <nav className="bg-paper dark:bg-[#12100c] border-b-2 border-ink dark:border-cream">
+      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <Link href="/" className="font-display display-black text-[1.65rem] leading-none text-ink dark:text-paper" aria-label="PizzaHub home">
+          pizza<span className="text-tomato">hub</span><span className="text-saffron">.</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
           <Link className={linkCls("/")} href="/">Home</Link>
           <Link className={linkCls("/menu")} href="/menu">Browse Menu</Link>
           {user && <Link className={linkCls(dashHref)} href={dashHref}>Dashboard</Link>}
-          <button onClick={toggle} aria-label="Toggle theme" className="p-2 rounded-full hover:bg-orange-100 dark:hover:bg-white/10">
+          <button onClick={toggle} aria-label="Toggle theme" className="p-2 border-2 border-ink dark:border-cream hover:bg-saffron hover:text-ink transition-colors">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           {!user ? (
             <>
               <Link href="/signin" className="text-sm font-semibold hover:text-tomato">Sign In</Link>
-              <Link href="/signup" className="bg-tomato hover:bg-tomato-dark text-white text-sm font-semibold px-4 py-2 rounded-full">Sign Up</Link>
+              <Link href="/signup" className="bg-tomato text-white text-sm font-extrabold uppercase tracking-wide px-4 py-2 border-2 border-ink shadow-[3px_3px_0_#16130e] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[1px_1px_0_#16130e] transition-all">Sign Up</Link>
             </>
           ) : (
             <div className="relative" ref={dropRef}>
               <button onClick={() => setDrop(!drop)} aria-haspopup="menu" aria-expanded={drop} className="flex items-center gap-2">
-                {user.image ? <img src={user.image} alt="" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold">{(user.name || "U")[0]}</span>}
+                {user.image ? <img src={user.image} alt="" className="w-9 h-9 object-cover border-2 border-ink" /> : <span className="w-9 h-9 bg-saffron text-ink border-2 border-ink flex items-center justify-center font-extrabold">{(user.name || "U")[0]}</span>}
                 <span className="text-sm font-semibold hidden lg:block">{user.name}</span>
                 <ChevronDown size={16} />
               </button>
               {drop && (
-                <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#332016] rounded-xl shadow-xl border border-orange-900/10 p-2 z-50">
+                <div className="absolute right-0 mt-2 w-52 bg-white dark:bg-[#1e1a14] shadow-[6px_6px_0_#16130e] border-2 border-ink dark:border-cream p-2 z-50">
                   <div className="px-3 py-2 border-b border-orange-900/10 mb-1">
                     <p className="font-semibold text-sm">{user.name}</p>
                     <p className="text-xs opacity-70">{user.email}</p>
@@ -86,7 +87,7 @@ export default function Navbar() {
         </div>
 
         <button className="md:hidden p-2" onClick={() => setMobile(!mobile)} aria-label="Menu">{mobile ? <X size={22} /> : <Menu size={22} />}</button>
-      </nav>
+      </div>
       {mobile && (
         <div className="md:hidden px-4 pb-4 flex flex-col gap-2 bg-cream dark:bg-[#241209]">
           <Link href="/" onClick={() => setMobile(false)}>Home</Link>
@@ -101,6 +102,7 @@ export default function Navbar() {
           </>}
         </div>
       )}
+      </nav>
     </header>
   );
 }
