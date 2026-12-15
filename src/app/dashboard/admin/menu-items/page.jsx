@@ -7,14 +7,14 @@ import { Spinner, EmptyState, badgeCls, inputCls, btnGhost } from "@/components/
 export default function Page() {
   const [items, setItems] = useState(null);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const load = () => {
     const q = new URLSearchParams();
     if (search) q.set("search", search);
-    if (status) q.set("status", status);
+    if (statusFilter) q.set("status", statusFilter);
     api(`/api/admin/menu-items?${q}`).then((d) => setItems(d.items)).catch((e) => toast.error(e.message));
   };
-  useEffect(load, [search, status]);
+  useEffect(load, [search, statusFilter]);
   const setStatus = async (id, s) => {
     try { await api(`/api/admin/menu-items/${id}/status`, { method: "PATCH", body: JSON.stringify({ status: s }) }); toast.success(`Item ${s}`); load(); }
     catch (e) { toast.error(e.message); }
@@ -30,7 +30,7 @@ export default function Page() {
       <p className="text-sm opacity-70 mt-1">Approve pending submissions. Only approved + active items appear on the public menu.</p>
       <div className="grid sm:grid-cols-[1fr_200px] gap-3 mt-6">
         <input className={inputCls} placeholder="Search item name…" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <select className={inputCls} value={status} onChange={(e) => setStatus(e.target.value)}>
+        <select className={inputCls} value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
           <option value="">All statuses</option><option>pending</option><option>approved</option><option>rejected</option><option>inactive</option>
         </select>
       </div>
