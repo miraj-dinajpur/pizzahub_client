@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pizza, Sun, Moon, Menu, X, ChevronDown } from "lucide-react";
 import { useSession, signOut } from "@/lib/auth-client";
 import { api, clearJwt } from "@/lib/api";
@@ -15,6 +15,14 @@ export default function Navbar() {
   const [mobile, setMobile] = useState(false);
   const { theme, toggle } = useTheme();
   const router = useRouter();
+  const dropRef = useRef(null);
+  useEffect(() => {
+    const onDoc = (e) => { if (dropRef.current && !dropRef.current.contains(e.target)) setDrop(false); };
+    const onKey = (e) => { if (e.key === "Escape") { setDrop(false); setMobile(false); } };
+    document.addEventListener("mousedown", onDoc);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
+  }, []);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -55,8 +63,8 @@ export default function Navbar() {
               <Link href="/signup" className="bg-tomato hover:bg-tomato-dark text-white text-sm font-semibold px-4 py-2 rounded-full">Sign Up</Link>
             </>
           ) : (
-            <div className="relative">
-              <button onClick={() => setDrop(!drop)} className="flex items-center gap-2">
+            <div className="relative" ref={dropRef}>
+              <button onClick={() => setDrop(!drop)} aria-haspopup="menu" aria-expanded={drop} className="flex items-center gap-2">
                 {user.image ? <img src={user.image} alt="" className="w-9 h-9 rounded-full object-cover" /> : <span className="w-9 h-9 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold">{(user.name || "U")[0]}</span>}
                 <span className="text-sm font-semibold hidden lg:block">{user.name}</span>
                 <ChevronDown size={16} />
