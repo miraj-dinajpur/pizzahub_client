@@ -12,6 +12,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('pizzahub-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} />
       </head>
       <body>
         <ThemeProvider>
