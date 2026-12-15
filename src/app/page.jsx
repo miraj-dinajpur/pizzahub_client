@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Flame, Bike, ShieldCheck, Store, ArrowRight } from "lucide-react";
 import { api } from "@/lib/api";
 import MenuCard from "@/components/MenuCard";
-import { Spinner, EmptyState } from "@/components/ui/controls";
+import { Spinner, EmptyState, btnGhost } from "@/components/ui/controls";
 
 const CATEGORIES = [
   ["Classic Pizzas", "The timeless pies — Margherita, Marinara and friends.", "photo-1574071318508-1cdbab80d002"],
@@ -19,9 +19,8 @@ const CATEGORIES = [
 export default function Home() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
-  useEffect(() => {
-    api("/api/menu/featured").then((d) => setItems(d.items)).catch((e) => setError(e.message));
-  }, []);
+  const loadFeatured = () => { setItems(null); setError(""); api("/api/menu/featured").then((d) => setItems(d.items)).catch((e) => setError(e.message)); };
+  useEffect(loadFeatured, []);
 
   return (
     <div>
@@ -47,7 +46,7 @@ export default function Home() {
           <Link href="/menu" className="text-tomato font-semibold text-sm">See all →</Link>
         </div>
         <div className="mt-8">
-          {error ? <EmptyState title="Couldn't load the menu" hint={error} /> : !items ? <Spinner label="Firing up the ovens…" /> : items.length === 0 ? <EmptyState title="No featured pizzas yet" hint="Approved items from local vendors will appear here." /> : (
+          {error ? <EmptyState title="Couldn't load the menu" hint={error} action={<button onClick={loadFeatured} className={`${btnGhost} mt-4`}>Try again</button>} /> : !items ? <Spinner label="Firing up the ovens…" /> : items.length === 0 ? <EmptyState title="No featured pizzas yet" hint="Approved items from local vendors will appear here." /> : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{items.map((it, i) => <motion.div key={it._id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}><MenuCard item={it} /></motion.div>)}</div>
           )}
         </div>

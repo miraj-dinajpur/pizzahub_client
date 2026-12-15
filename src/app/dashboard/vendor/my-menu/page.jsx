@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { api, money } from "@/lib/api";
+import { api, money, uploadImage } from "@/lib/api";
 import { Spinner, EmptyState, badgeCls, btnGhost, btnPrimary, inputCls } from "@/components/ui/controls";
 
 export default function Page() {
@@ -10,10 +10,13 @@ export default function Page() {
   const load = () => api("/api/menu/vendor/mine").then((d) => setItems(d.items)).catch((e) => toast.error(e.message));
   useEffect(load, []);
 
+  const [editFile, setEditFile] = useState(null);
   const save = async (e) => {
     e.preventDefault();
     try {
-      await api(`/api/menu/vendor/${editing._id}`, { method: "PUT", body: JSON.stringify({ ...editing, price: Number(editing.price) }) });
+      let images = editing.images;
+      if (editFile) { images = [await uploadImage(editFile)]; }
+      await api(`/api/menu/vendor/${editing._id}`, { method: "PUT", body: JSON.stringify({ ...editing, price: Number(editing.price), images }) });
       toast.success("Item updated (re-approval needed if content changed)");
       setEditing(null); load();
     } catch (err) { toast.error(err.message); }
@@ -55,6 +58,7 @@ export default function Page() {
                   {["Classic Pizzas","Vegetarian Pizzas","Meat Lovers","Specialty / Gourmet Pizzas","Sides & Appetizers","Beverages & Desserts"].map((c) => <option key={c}>{c}</option>)}
                 </select>
                 <textarea className={`${inputCls} sm:col-span-2`} rows={2} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} required />
+                <div className="sm:col-span-2"><label className="text-sm font-semibold">Replace image (optional)</label><input className={`${inputCls} mt-1`} type="file" accept="image/*" onChange={(e) => setEditFile(e.target.files?.[0] || null)} /></div>
                 <div className="flex gap-2 sm:col-span-2"><button className={btnPrimary}>Save changes</button><button type="button" onClick={() => setEditing(null)} className={btnGhost}>Cancel</button></div>
               </form>
             )}

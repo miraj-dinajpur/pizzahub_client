@@ -1,6 +1,6 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { api } from "@/lib/api";
 import MenuCard from "@/components/MenuCard";
@@ -33,6 +33,15 @@ function Browse() {
     api(`/api/menu?${q}`).then((d) => { setItems(d.items); setPages(d.pages || 1); }).catch((e) => setError(e.message));
   }, [search, category, location, sort, page]);
 
+  const router = useRouter();
+  useEffect(() => {
+    const q = new URLSearchParams();
+    if (search) q.set("search", search);
+    if (category) q.set("category", category);
+    if (location) q.set("location", location);
+    if (sort !== "newest") q.set("sort", sort);
+    router.replace(`/menu${q.toString() ? `?${q}` : ""}`, { scroll: false });
+  }, [search, category, location, sort]);
   const reset = () => { setSearchInput(""); setSearch(""); setCategory(""); setLocation(""); setSort("newest"); setPage(1); };
 
   return (
