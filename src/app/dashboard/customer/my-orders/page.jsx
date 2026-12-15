@@ -7,6 +7,7 @@ import { Spinner, EmptyState, badgeCls } from "@/components/ui/controls";
 
 export default function Page() {
   const [orders, setOrders] = useState(null);
+  const [expanded, setExpanded] = useState(null);
   const load = () => api("/api/orders/my").then((d) => setOrders(d.orders)).catch((e) => toast.error(e.message));
   useEffect(load, []);
   const cancel = async (id) => {
@@ -29,6 +30,16 @@ export default function Page() {
                 {o.message && <p className="text-sm opacity-75">Note: “{o.message}”</p>}
                 <p className="text-xs opacity-50 mt-1">Requested {fmtDate(o.createdAt)}</p>
                 <OrderTimeline status={o.status} />
+                <button onClick={() => setExpanded(expanded === o._id ? null : o._id)} className="mt-2 text-xs font-bold text-tomato">{expanded === o._id ? "Hide details" : "Order details"}</button>
+                {expanded === o._id && (
+                  <div className="mt-2 text-sm bg-orange-50 dark:bg-white/5 rounded-2xl p-3 space-y-1">
+                    <p><b>Vendor:</b> {o.vendor?.businessName || o.vendor?.name}{o.vendor?.email ? ` · ${o.vendor.email}` : ""}</p>
+                    <p><b>Delivery date:</b> {o.deliveryDate}</p>
+                    <p><b>Address:</b> {o.deliveryAddress}</p>
+                    <p><b>Your message:</b> {o.message || "—"}</p>
+                    <p><b>Requested:</b> {fmtDate(o.createdAt)}</p>
+                  </div>
+                )}
               </div>
               {o.status === "pending" && <button onClick={() => cancel(o._id)} className="self-start text-sm font-semibold text-tomato border border-tomato/40 rounded-full px-4 py-1.5 hover:bg-tomato hover:text-white">Cancel order</button>}
             </div>
