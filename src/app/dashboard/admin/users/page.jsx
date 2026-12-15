@@ -8,13 +8,15 @@ export default function Page() {
   const [users, setUsers] = useState(null);
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("");
+  const [plan, setPlan] = useState("");
   const load = () => {
     const q = new URLSearchParams();
     if (search) q.set("search", search);
     if (role) q.set("role", role);
+    if (plan) q.set("plan", plan);
     api(`/api/admin/users?${q}`).then((d) => setUsers(d.users)).catch((e) => toast.error(e.message));
   };
-  useEffect(load, [search, role]);
+  useEffect(load, [search, role, plan]);
   const toggleBlock = async (u) => {
     try { await api(`/api/admin/users/${u.id}/block`, { method: "PATCH", body: JSON.stringify({ isBlocked: !u.isBlocked }) }); toast.success(u.isBlocked ? "User unblocked" : "User blocked"); load(); }
     catch (e) { toast.error(e.message); }
@@ -23,10 +25,13 @@ export default function Page() {
   return (
     <div>
       <h1 className="font-display text-3xl font-extrabold">Manage Users</h1>
-      <div className="grid sm:grid-cols-[1fr_200px] gap-3 mt-6">
+      <div className="grid sm:grid-cols-[1fr_180px_180px] gap-3 mt-6">
         <input className={inputCls} placeholder="Search by name or email…" value={search} onChange={(e) => setSearch(e.target.value)} />
         <select className={inputCls} value={role} onChange={(e) => setRole(e.target.value)}>
           <option value="">All roles</option><option value="customer">Customer</option><option value="vendor">Vendor</option><option value="admin">Admin</option>
+        </select>
+        <select className={inputCls} value={plan} onChange={(e) => setPlan(e.target.value)} aria-label="Filter by plan">
+          <option value="">All plans</option><option value="premium">Premium</option><option value="free">Free</option>
         </select>
       </div>
       {users.length === 0 ? <div className="mt-6"><EmptyState title="No users found" hint="Try a different search or filter." /></div> : (
