@@ -44,6 +44,8 @@ export default function ItemDetails({ params }) {
   if (!item) return <Spinner label="Loading this pizza…" />;
 
   const today = new Date().toISOString().slice(0, 10);
+  const role = session?.user?.role;
+  const canOrder = !session?.user || role === "customer";
   return (
     <div className="max-w-6xl mx-auto px-4 py-12">
       <Link href="/menu" className="text-sm font-semibold text-tomato">← Back to menu</Link>
@@ -68,7 +70,9 @@ export default function ItemDetails({ params }) {
           </div>
           <p className="font-display text-4xl font-extrabold mt-6">{money(item.price)}</p>
 
-          {!showForm ? (
+          {!canOrder ? (
+            <p className="mt-6 text-sm bg-orange-100 dark:bg-white/10 rounded-2xl px-4 py-3">{role === "admin" ? "Admins manage the platform and can't place customer orders." : "Vendors can't order items here. Sign in with a customer account to order."}</p>
+          ) : !showForm ? (
             <button onClick={() => session?.user ? setShowForm(true) : router.push(`/signin?redirect=/menu/${id}`)} className={`${btnPrimary} mt-6 px-8 py-3.5`}>Order Now</button>
           ) : (
             <form onSubmit={placeOrder} className="mt-6 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-3xl p-6 space-y-4">
