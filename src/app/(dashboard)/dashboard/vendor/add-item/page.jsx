@@ -21,8 +21,7 @@ export default function Page() {
     if (!files.length) return toast.error("Please upload at least one item image");
     setBusy(true);
     try {
-      const images = [];
-      for (const f of files) images.push(await uploadImage(f));
+      const images = await Promise.all(files.map((f) => uploadImage(f))); // parallel, not one-by-one
       await api("/api/menu", { method: "POST", body: JSON.stringify({ ...form, price: Number(form.price), images }) });
       toast.success("Menu item submitted — it will go live once an admin approves it");
       router.push("/dashboard/vendor/my-menu");
