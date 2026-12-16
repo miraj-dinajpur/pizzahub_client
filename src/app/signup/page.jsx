@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { signUp, authClient, setAuthIndicator } from "@/app/lib/auth-client";
+import { signUp, authClient, setAuthIndicator, useSession } from "@/app/lib/auth-client";
 import { uploadImage } from "@/app/lib/api";
 import { inputCls, btnPrimary, btnGhost } from "@/app/components/ui/controls";
 
@@ -17,6 +17,11 @@ export default function Page() {
   const [preview, setPreview] = useState("");
   const [busy, setBusy] = useState(false);
   const router = useRouter();
+  const { data: session } = useSession();
+  const redirectedRef = useRef(false);
+  useEffect(() => {
+    if (session?.user && !redirectedRef.current) { redirectedRef.current = true; router.replace("/dashboard"); }
+  }, [session?.user?.id]);
 
   const pick = (f) => { setFile(f || null); setPreview(f ? URL.createObjectURL(f) : ""); };
 
