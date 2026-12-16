@@ -9,7 +9,7 @@ PizzaHub is a pizza ordering & delivery platform: customers browse local pizzeri
 - Auth: email/password + Google via Better Auth client; role-based redirects (customer/vendor/admin dashboards); password rules enforced (6+ chars, upper + lower)
 - Dashboards (one shared sidebar layout, role-gated):
   - Customer: overview stats, My Orders (cancel pending, status timeline, expandable details), profile settings
-  - Vendor: overview with Recharts, Add/My Menu Items (ImgBB upload, edit incl. image replace, activate/deactivate), incoming orders accept/reject, Subscription (Stripe Checkout)
+  - Vendor: overview with Recharts, Add/My Menu Items (Cloudinary upload, edit incl. image replace, activate/deactivate), incoming orders accept/reject, Subscription (Stripe Checkout)
   - Admin: platform stats + chart, Manage Users (search, role + plan filters, block/unblock), Manage Menu Items (approve/reject/deactivate/delete), Transactions (read-only)
 - **Stripe flow**: Upgrade → Express creates Checkout Session → Stripe → `/payment-success` **polls** until the server webhook activates Premium (never trusted from the redirect) → `/payment-cancel`
 - Dark/light mode (persisted, no-flash init), toast notifications (no `alert()` except delete confirmations), custom 404
@@ -36,7 +36,7 @@ npm run build                      # production build check
 | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key |
 | `STRIPE_SECRET_KEY` / `STRIPE_PRICE_ID` | Stripe secret key + Premium price (server-side only) |
 
-No secrets belong in this repo. `BETTER_AUTH_SECRET`, Stripe secret keys, ImgBB key and MongoDB URI live only on the server.
+No secrets belong in this repo. `BETTER_AUTH_SECRET`, Stripe secret keys, Cloudinary URL and MongoDB URI live only on the server.
 
 ## Deployment (Vercel)
 Framework preset: Next.js. Root directory: this repo. Env: `NEXT_PUBLIC_SERVER_URL=<render-url>`. After deploying, set the server's `CLIENT_URL` to this Vercel URL and register the Stripe webhook on the server (see server README). Test card for Stripe: `4242 4242 4242 4242`.
