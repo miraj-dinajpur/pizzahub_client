@@ -2,9 +2,9 @@
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { api } from "@/lib/api";
-import MenuCard from "@/components/MenuCard";
-import { Spinner, EmptyState, btnGhost, inputCls } from "@/components/ui/controls";
+import { api } from "@/app/lib/api";
+import MenuCard from "@/app/components/MenuCard";
+import { Spinner, EmptyState, btnGhost, inputCls } from "@/app/components/ui/controls";
 
 const CATEGORIES = ["", "Classic Pizzas", "Vegetarian Pizzas", "Meat Lovers", "Specialty / Gourmet Pizzas", "Sides & Appetizers", "Beverages & Desserts"];
 

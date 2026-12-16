@@ -3,9 +3,9 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { signUp, authClient, setAuthIndicator } from "@/lib/auth-client";
-import { uploadImage } from "@/lib/api";
-import { inputCls, btnPrimary, btnGhost } from "@/components/ui/controls";
+import { signUp, authClient, setAuthIndicator } from "@/app/lib/auth-client";
+import { uploadImage } from "@/app/lib/api";
+import { inputCls, btnPrimary, btnGhost } from "@/app/components/ui/controls";
 
 export default function Page() {
   const [name, setName] = useState("");
@@ -69,7 +69,7 @@ export default function Page() {
           <button disabled={busy} className={`${btnPrimary} w-full`}>{busy ? "Creating account…" : "Create Account"}</button>
         </form>
         <button disabled={busy} onClick={async () => { setBusy(true); await authClient.signIn.social({ provider: "google", callbackURL: `${window.location.origin}/dashboard/customer` }); }} className="w-full mt-4 border border-orange-900/20 rounded-full py-2.5 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-white/10">Continue with Google</button>
-        <p className="text-sm text-center mt-5 opacity-75">Already have an account? <Link href="/signin" className="text-tomato font-semibold">Sign In</Link></p>
+        <p className="text-sm text-center mt-5 opacity-75">Already have an account? <Link href="/login" className="text-tomato font-semibold">Sign In</Link></p>
       </div>
     </div>
   );

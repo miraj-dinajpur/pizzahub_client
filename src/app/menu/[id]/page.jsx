@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
 import { MapPin, Crown } from "lucide-react";
-import { useSession } from "@/lib/auth-client";
-import { api, money } from "@/lib/api";
-import { Spinner, EmptyState, inputCls, btnPrimary, btnGhost } from "@/components/ui/controls";
+import { useSession } from "@/app/lib/auth-client";
+import { api, money } from "@/app/lib/api";
+import { Spinner, EmptyState, inputCls, btnPrimary, btnGhost } from "@/app/components/ui/controls";
 
 // Next.js 16: params is a Promise — resolve it exactly once with use(params).
 export default function ItemDetails({ params }) {
@@ -29,7 +29,7 @@ export default function ItemDetails({ params }) {
 
   const placeOrder = async (e) => {
     e.preventDefault();
-    if (!session?.user) { router.push(`/signin?redirect=/menu/${id}`); return; }
+    if (!session?.user) { router.push(`/login?redirect=/menu/${id}`); return; }
     setBusy(true);
     try {
       await api("/api/orders", { method: "POST", body: JSON.stringify({ itemId: id, deliveryDate: date, deliveryAddress: address, message }) });
@@ -73,7 +73,7 @@ export default function ItemDetails({ params }) {
           {!canOrder ? (
             <p className="mt-6 text-sm bg-orange-100 dark:bg-white/10 rounded-none px-4 py-3">{role === "admin" ? "Admins manage the platform and can't place customer orders." : "Vendors can't order items here. Sign in with a customer account to order."}</p>
           ) : !showForm ? (
-            <button onClick={() => session?.user ? setShowForm(true) : router.push(`/signin?redirect=/menu/${id}`)} className={`${btnPrimary} mt-6 px-8 py-3.5`}>Order Now</button>
+            <button onClick={() => session?.user ? setShowForm(true) : router.push(`/login?redirect=/menu/${id}`)} className={`${btnPrimary} mt-6 px-8 py-3.5`}>Order Now</button>
           ) : (
             <form onSubmit={placeOrder} className="mt-6 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-6 space-y-4">
               <h3 className="font-display font-bold text-lg">Place your order</h3>
