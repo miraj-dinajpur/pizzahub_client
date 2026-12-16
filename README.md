@@ -42,8 +42,8 @@ No secrets belong in this repo. `BETTER_AUTH_SECRET`, Stripe secret keys, ImgBB 
 Framework preset: Next.js. Root directory: this repo. Env: `NEXT_PUBLIC_SERVER_URL=<render-url>`. After deploying, set the server's `CLIENT_URL` to this Vercel URL and register the Stripe webhook on the server (see server README). Test card for Stripe: `4242 4242 4242 4242`.
 
 ## Links
-- Server repo: https://github.com/<your-username>/pizzahub-server *(update after pushing)*
-- Live site: *(add Vercel URL after deployment)*
+- Server repo: https://github.com/miraj-dinajpur/pizzahub_server
+- Live site: https://pizzahub-client-one-gamma.vercel.app
 
 ## Manual setup remaining
 Deploy server (Render) → deploy client (Vercel) → set env vars on both → register Stripe webhook → promote your admin in MongoDB (`user` collection → set `role: "admin"`) → update the live-link placeholders in both READMEs → submit admin email/password + both repo links.
