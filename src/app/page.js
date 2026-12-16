@@ -49,7 +49,7 @@ function SectionHead({ index, eyebrow, title, right }) {
 export default function Home() {
   const [items, setItems] = useState(null);
   const [error, setError] = useState("");
-  const loadFeatured = () => { setItems(null); setError(""); api("/api/menu/featured").then((d) => setItems(d.items)).catch((e) => setError(e.message)); };
+  const loadFeatured = () => { setItems(null); setError(""); api("/api/menu/featured", { public: true }).then((d) => setItems(d.items)).catch((e) => setError(e.message)); };
   useEffect(loadFeatured, []);
 
   return (

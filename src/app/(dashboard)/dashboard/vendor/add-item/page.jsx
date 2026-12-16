@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
@@ -13,6 +13,15 @@ export default function Page() {
   const [files, setFiles] = useState([]);
   const [busy, setBusy] = useState(false);
   const [limitHit, setLimitHit] = useState(false);
+  const [usedCount, setUsedCount] = useState(0);
+  useEffect(() => {
+    Promise.all([api("/api/users/me").catch(() => null), api("/api/menu/vendor/mine").catch(() => null)])
+      .then(([meRes, mineRes]) => {
+        const used = (mineRes?.items || []).filter((i) => ["pending", "approved"].includes(i.status) && i.isActive !== false).length;
+        setUsedCount(used);
+        if (meRes?.user?.subscriptionPlan !== "premium" && used >= 3) setLimitHit(true);
+      });
+  }, []);
   const router = useRouter();
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -35,7 +44,7 @@ export default function Page() {
   return (
     <div className="max-w-2xl">
       <h1 className="font-display text-3xl font-extrabold">Add Menu Item</h1>
-      <p className="text-sm opacity-70 mt-1">New items start as <b>Pending</b> until an admin approves them.</p>
+      <p className="text-sm opacity-70 mt-1">New items start as <b>Pending</b> until an admin approves them. Free plan: {usedCount}/3 items used.</p>
       {limitHit && <div className="mt-5 bg-amber-100 dark:bg-amber-500/15 border border-amber-600/30 rounded-none p-4 text-sm">Your free plan has 3 active items. <Link href="/dashboard/vendor/subscription" className="font-bold text-tomato">Upgrade to Premium</Link> for unlimited items.</div>}
       <form onSubmit={submit} className="mt-6 space-y-4 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-6">
         <div><label className="text-sm font-semibold">Item name</label><input className={`${inputCls} mt-1`} required value={form.itemName} onChange={set("itemName")} placeholder="e.g. Pepperoni Blaze" /></div>
@@ -46,7 +55,7 @@ export default function Page() {
           <div><label className="text-sm font-semibold">Location (area / city)</label><input className={`${inputCls} mt-1`} required value={form.location} onChange={set("location")} placeholder="Dhaka — Banani" /></div>
         </div>
         <div><label className="text-sm font-semibold">Item images (required, uploaded via ImgBB)</label><input className={`${inputCls} mt-1`} type="file" accept="image/*" multiple onChange={(e) => setFiles([...e.target.files])} /></div>
-        <button disabled={busy} className={btnPrimary}>{busy ? "Publishing…" : "Submit for Approval"}</button>
+        <button disabled={busy || limitHit} className={btnPrimary}>{limitHit ? "Free limit reached" : busy ? "Publishing…" : "Submit for Approval"}</button>
       </form>
     </div>
   );

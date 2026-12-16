@@ -23,7 +23,7 @@ function Browse() {
   const [total, setTotal] = useState(0);
 
   useEffect(() => { const t = setTimeout(() => setSearch(searchInput.trim()), 400); return () => clearTimeout(t); }, [searchInput]);
-  useEffect(() => { api("/api/menu/locations").then((d) => setLocations(d.locations)).catch(() => {}); }, []);
+  useEffect(() => { api("/api/menu/locations", { public: true }).then((d) => setLocations(d.locations)).catch(() => {}); }, []);
 
   useEffect(() => {
     setItems(null); setError("");
@@ -31,7 +31,7 @@ function Browse() {
     if (search) q.set("search", search);
     if (category) q.set("category", category);
     if (location) q.set("location", location);
-    api(`/api/menu?${q}`).then((d) => { setItems(d.items); setPages(d.pages || 1); setTotal(d.total || 0); }).catch((e) => setError(e.message));
+    api(`/api/menu?${q}`, { public: true }).then((d) => { setItems(d.items); setPages(d.pages || 1); setTotal(d.total || 0); }).catch((e) => setError(e.message));
   }, [search, category, location, sort, page]);
 
   const router = useRouter();

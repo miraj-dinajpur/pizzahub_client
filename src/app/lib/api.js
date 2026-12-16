@@ -17,15 +17,16 @@ export async function getJwt(force = false) {
 export function clearJwt() { cachedToken = null; setAuthIndicator(false); }
 
 export async function api(path, options = {}) {
-  const token = await getJwt();
+  const { public: isPublic, ...fetchOptions } = options;
+  const token = isPublic ? null : await getJwt();
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
-  let res = await fetch(`${SERVER_URL}${path}`, { ...options, headers, credentials: "include" });
+  let res = await fetch(`${SERVER_URL}${path}`, { ...fetchOptions, headers, credentials: "include" });
   if (res.status === 401 && token) { // stale token — refresh once
     const fresh = await getJwt(true);
     if (fresh) {
       headers.Authorization = `Bearer ${fresh}`;
-      res = await fetch(`${SERVER_URL}${path}`, { ...options, headers, credentials: "include" });
+      res = await fetch(`${SERVER_URL}${path}`, { ...fetchOptions, headers, credentials: "include" });
     }
   }
   const data = await res.json().catch(() => ({}));
