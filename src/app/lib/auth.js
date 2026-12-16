@@ -3,11 +3,25 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins";
 
-// One shared MongoClient for auth + dashboard server helpers (never closed per request)
-export const client = new MongoClient(
-  process.env.MONGODB_URI || "mongodb://localhost:27017/pizzahub"
-);
+// One shared MongoClient for auth + dashboard server helpers (never closed per request).
+// Cached on globalThis so duplicate module instances (proxy + route chunks on
+// serverless) reuse the same client instead of creating zombies.
+const uri = process.env.MONGODB_URI || "mongodb://localhost:27017/pizzahub";
+if (!globalThis.__pizzahubMongoClient) {
+  globalThis.__pizzahubMongoClient = new MongoClient(uri, { maxPoolSize: 10 });
+}
+export const client = globalThis.__pizzahubMongoClient;
 export const db = client.db(process.env.MONGODB_DB || "pizzahub");
+
+// Serverless instances freeze/thaw between requests and sockets drop
+// (MongoTopologyClosedError). Reconnect lazily before handling auth requests.
+export async function ensureMongoConnected() {
+  try {
+    await db.admin().ping();
+  } catch {
+    await client.connect().catch(() => {});
+  }
+}
 
 export const auth = betterAuth({
   appName: "PizzaHub",
