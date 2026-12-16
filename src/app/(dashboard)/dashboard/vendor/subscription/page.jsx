@@ -8,10 +8,12 @@ import { Spinner, btnPrimary } from "@/app/components/ui/controls";
 export default function Page() {
   const [user, setUser] = useState(null);
   const [pendingPayment, setPendingPayment] = useState(false);
+  const [price, setPrice] = useState(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     api("/api/users/me").then((d) => setUser(d.user)).catch(() => {});
     api("/api/payments/my-status").then((d) => setPendingPayment(!!d.pendingPayment)).catch(() => {});
+    api("/api/payments/price", { public: true }).then((d) => { if (d.success) setPrice(d); }).catch(() => {});
   }, []);
   if (!user) return <Spinner label="Loading subscription…" />;
   const premium = user.subscriptionPlan === "premium";
@@ -38,7 +40,8 @@ export default function Page() {
         <div className="rounded-none border-2 border-amber-brand bg-gradient-to-b from-amber-50 to-white dark:from-amber-500/10 dark:to-[#2c1a10] p-6 relative">
           <Crown className="absolute top-5 right-5 text-amber-brand" size={26} />
           <h3 className="font-display text-xl font-bold">Premium</h3>
-          <p className="font-display text-4xl font-extrabold mt-2">One-time</p>
+          <p className="font-display text-4xl font-extrabold mt-2">{price ? `$${Number(price.amount).toFixed(2)}` : "One-time"}</p>
+          <p className="text-xs font-bold uppercase tracking-wide opacity-70">{price ? `${price.currency?.toUpperCase()} · ${price.recurring === "one-time" ? "One-time payment" : `per ${price.recurring}`}` : "One-time payment"}</p>
           <ul className="mt-4 space-y-2 text-sm">{["Unlimited active menu items", "Premium vendor badge", "Featured placement on homepage", "All Free features"].map((f) => <li key={f} className="flex gap-2"><Check size={16} className="text-basil" />{f}</li>)}</ul>
           {premium ? <p className="mt-5 font-semibold text-basil inline-flex items-center gap-2"><Check size={17} /> Premium active</p>
             : pending ? <p className="mt-5 font-extrabold uppercase tracking-wide text-sm border-2 border-dashed border-ink dark:border-cream px-4 py-3 text-center">{busy ? "Checking…" : "⏳ Pending admin approval"}</p>
