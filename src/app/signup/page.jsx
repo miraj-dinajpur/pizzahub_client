@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
 import { signUp, authClient, setAuthIndicator, useSession } from "@/app/lib/auth-client";
-import { uploadImage } from "@/app/lib/api";
+import { uploadImage, api } from "@/app/lib/api";
 import { inputCls, btnPrimary, btnGhost } from "@/app/components/ui/controls";
 
 export default function Page() {
@@ -30,11 +30,17 @@ export default function Page() {
     if (!/(?=.*[a-z])(?=.*[A-Z]).{6,}/.test(password)) return toast.error("Password needs 6+ characters with one uppercase and one lowercase letter");
     setBusy(true);
     try {
-      let image = "";
-      if (file) { try { image = await uploadImage(file); } catch (err) { toast.error(`Profile image upload failed: ${err.message}. Continuing without it.`); } }
-      const { error } = await signUp.email({ email, password, name, image: image || undefined, role, ...(role === "vendor" ? { businessName } : {}) });
+      // 1) Create the account first — upload needs an authenticated session/JWT
+      const { error } = await signUp.email({ email, password, name, role, ...(role === "vendor" ? { businessName } : {}) });
       if (error) throw new Error(error.message);
       setAuthIndicator(true);
+      // 2) Now signed in: upload profile image (Cloudinary via server) and attach to profile
+      if (file) {
+        try {
+          const image = await uploadImage(file);
+          await api("/api/users/me", { method: "PATCH", body: JSON.stringify({ image }) });
+        } catch (err) { toast.error(`Profile image upload failed: ${err.message}`); }
+      }
       toast.success("Account created. Welcome to PizzaHub!");
       router.push(role === "vendor" ? "/dashboard/vendor" : "/dashboard/customer");
       router.refresh();
