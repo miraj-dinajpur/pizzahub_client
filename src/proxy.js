@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
-import { auth } from "./app/lib/auth";
+import { auth, ensureMongoConnected } from "./app/lib/auth";
 
 const ROLE_HOME = { admin: "/dashboard/admin", vendor: "/dashboard/vendor", customer: "/dashboard/customer" };
 
 export async function proxy(request) {
-  const session = await auth.api.getSession({ headers: await headers() });
+  await ensureMongoConnected();
+  let session = null;
+  try {
+    session = await auth.api.getSession({ headers: await headers() });
+  } catch {
+    session = null; // DB hiccup must never 500 the whole site — fall through as logged-out
+  }
   const user = session?.user;
   const pathname = request.nextUrl.pathname;
   // Already signed in -> auth pages are no longer for you
