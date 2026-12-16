@@ -66,7 +66,7 @@ export default function Navbar() {
           ) : (
             <div className="relative" ref={dropRef}>
               <button onClick={() => setDrop(!drop)} aria-haspopup="menu" aria-expanded={drop} className="flex items-center gap-2">
-                {user.image ? <img src={user.image} alt="" className="w-9 h-9 object-cover border-2 border-ink" /> : <span className="w-9 h-9 bg-saffron text-ink border-2 border-ink flex items-center justify-center font-extrabold">{(user.name || "U")[0]}</span>}
+                {user.image ? <img src={user.image} alt="" referrerPolicy="no-referrer" className="w-9 h-9 object-cover border-2 border-ink" /> : <span className="w-9 h-9 bg-saffron text-ink border-2 border-ink flex items-center justify-center font-extrabold">{(user.name || "U")[0]}</span>}
                 <span className="text-sm font-semibold hidden lg:block">{user.name}</span>
                 <ChevronDown size={16} />
               </button>

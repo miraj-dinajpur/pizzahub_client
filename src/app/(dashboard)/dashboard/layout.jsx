@@ -61,7 +61,7 @@ export default function DashboardLayout({ children }) {
       {/* Sidebar */}
       <aside className={`${open ? "block" : "hidden"} md:block w-72 shrink-0 bg-white dark:bg-[#1e1a14] text-ink dark:text-paper border-2 border-ink dark:border-cream shadow-[7px_7px_0_#16130e] p-5 absolute md:static z-30 h-full md:h-auto`}>
         <div className="flex items-center gap-3 pb-5 border-b border-orange-900/10">
-          {user.image ? <img src={user.image} alt="" className="w-12 h-12 rounded-full object-cover" /> : <span className="w-12 h-12 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold text-lg">{(user.name || "U")[0]}</span>}
+          {user.image ? <img src={user.image} alt="" referrerPolicy="no-referrer" className="w-12 h-12 rounded-full object-cover" /> : <span className="w-12 h-12 rounded-full bg-amber-brand text-white flex items-center justify-center font-bold text-lg">{(user.name || "U")[0]}</span>}
           <div className="min-w-0">
             <p className="font-display font-bold truncate">{user.name}</p>
             <p className="text-xs opacity-60 truncate">{user.email}</p>

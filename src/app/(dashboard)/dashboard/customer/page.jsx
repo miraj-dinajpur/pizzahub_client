@@ -2,15 +2,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api, fmtDate } from "@/app/lib/api";
-import { StatCard, Spinner, badgeCls, btnGhost } from "@/app/components/ui/controls";
+import { StatCard, Spinner, EmptyState, badgeCls, btnGhost } from "@/app/components/ui/controls";
 
 export default function Page() {
   const [stats, setStats] = useState(null);
+  const [error, setError] = useState("");
   const [orders, setOrders] = useState([]);
   useEffect(() => {
-    api("/api/users/customer-stats").then((d) => setStats(d.stats)).catch(() => {});
+    api("/api/users/customer-stats").then((d) => setStats(d.stats)).catch((e) => setError(e.message));
     api("/api/orders/my").then((d) => setOrders(d.orders.slice(0, 5))).catch(() => {});
   }, []);
+  if (error) return <EmptyState title="Couldn't load overview" hint={error} />;
   if (!stats) return <Spinner label="Loading your overview…" />;
   return (
     <div>

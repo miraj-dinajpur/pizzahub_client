@@ -40,7 +40,7 @@ export default function Page() {
             <thead><tr className="text-left border-b border-orange-900/10"><th className="p-4">User</th><th>Email</th><th>Role</th><th>Plan</th><th>Joined</th><th>Status</th><th /></tr></thead>
             <tbody>{users.map((u) => (
               <tr key={u.id} className="border-b border-orange-900/5">
-                <td className="p-4"><span className="flex items-center gap-2 font-semibold">{u.image ? <img src={u.image} alt="" className="w-8 h-8 rounded-full object-cover" /> : <span className="w-8 h-8 rounded-full bg-amber-brand text-white flex items-center justify-center text-xs font-bold">{u.name?.[0]}</span>}{u.name}</span></td>
+                <td className="p-4"><span className="flex items-center gap-2 font-semibold">{u.image ? <img src={u.image} alt="" referrerPolicy="no-referrer" className="w-8 h-8 rounded-full object-cover" /> : <span className="w-8 h-8 rounded-full bg-amber-brand text-white flex items-center justify-center text-xs font-bold">{u.name?.[0]}</span>}{u.name}</span></td>
                 <td>{u.email}</td><td className="capitalize">{u.role}</td><td className="capitalize">{u.subscriptionPlan}</td><td>{fmtDate(u.createdAt)}</td>
                 <td>{u.isBlocked ? <span className="text-tomato font-bold">Blocked</span> : <span className="text-basil font-bold">Active</span>}</td>
                 <td className="p-2"><button onClick={() => toggleBlock(u)} className={`${btnGhost} !py-1.5 !px-3.5 text-xs`}>{u.isBlocked ? "Unblock" : "Block"}</button></td>

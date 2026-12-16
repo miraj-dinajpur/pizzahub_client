@@ -23,9 +23,8 @@ export const auth = betterAuth({
     },
   },
   plugins: [jwt()],
-  session: {
-    cookieCache: { enabled: true, strategy: "jwt", maxAge: 7 * 24 * 60 * 60 },
-  },
+  // NOTE: no cookieCache — role/subscription changes in MongoDB must take
+  // effect immediately (cached cookie role caused dashboard redirect loops).
   user: {
     additionalFields: {
       role: {

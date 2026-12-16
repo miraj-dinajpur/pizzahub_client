@@ -31,7 +31,7 @@ export default function Page() {
       <h1 className="font-display text-3xl font-extrabold">Profile Settings</h1>
       <p className="text-sm opacity-70 mt-1">Role and subscription cannot be changed here — they are managed securely by PizzaHub.</p>
       <div className="flex items-center gap-4 mt-6">
-        {user.image ? <img src={user.image} alt="" className="w-20 h-20 rounded-full object-cover" /> : <span className="w-20 h-20 rounded-full bg-amber-brand text-white flex items-center justify-center text-2xl font-bold">{user.name?.[0]}</span>}
+        {user.image ? <img src={user.image} alt="" referrerPolicy="no-referrer" className="w-20 h-20 rounded-full object-cover" /> : <span className="w-20 h-20 rounded-full bg-amber-brand text-white flex items-center justify-center text-2xl font-bold">{user.name?.[0]}</span>}
         <div><p className="font-display font-bold text-lg">{user.name}</p><p className="text-sm opacity-60">{user.email}</p><span className="text-[11px] font-bold capitalize bg-tomato text-white px-2 py-0.5 rounded-full">{user.role}{user.subscriptionPlan === "premium" ? " · Premium" : ""}</span></div>
       </div>
       <form onSubmit={save} className="mt-8 space-y-4 bg-white dark:bg-[#2c1a10] border border-orange-900/10 rounded-none p-6">

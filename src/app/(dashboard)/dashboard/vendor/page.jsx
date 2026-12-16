@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import { api } from "@/app/lib/api";
-import { StatCard, Spinner } from "@/app/components/ui/controls";
+import { StatCard, Spinner, EmptyState } from "@/app/components/ui/controls";
 
 export default function Page() {
   const [stats, setStats] = useState(null);
-  useEffect(() => { api("/api/users/vendor-stats").then((d) => setStats(d.stats)).catch(() => {}); }, []);
+  const [error, setError] = useState("");
+  useEffect(() => { api("/api/users/vendor-stats").then((d) => setStats(d.stats)).catch((e) => setError(e.message)); }, []);
+  if (error) return <EmptyState title="Couldn't load overview" hint={error} />;
   if (!stats) return <Spinner label="Loading vendor overview…" />;
   const bar = [
     { name: "Menu items", value: stats.totalItems },
