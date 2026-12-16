@@ -26,7 +26,8 @@ export async function POST() {
     const session = await stripe.checkout.sessions.create({
       line_items: [
         {
-          price: 'price_1UnH2GCvsq5lVH4jZEeihHvY',
+          price:
+            process.env.STRIPE_PRICE_ID || "price_1UmEbC2OqoijypTXMLY5eWPq",
           quantity: 1,
         },
       ],

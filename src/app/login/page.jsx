@@ -1,9 +1,9 @@
 "use client";
-import { useState, Suspense } from "react";
+import { useEffect, useRef, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { signIn, authClient, setAuthIndicator } from "@/app/lib/auth-client";
+import { signIn, authClient, setAuthIndicator, useSession } from "@/app/lib/auth-client";
 import { api } from "@/app/lib/api";
 import { inputCls, btnPrimary } from "@/app/components/ui/controls";
 
@@ -14,6 +14,17 @@ function Form() {
   const router = useRouter();
   const params = useSearchParams();
   const redirect = params.get("redirect");
+  const { data: session } = useSession();
+  const redirectedRef = useRef(false);
+
+  // Already signed in (e.g. returning from Google OAuth) -> go to the right dashboard
+  useEffect(() => {
+    if (session?.user && !redirectedRef.current) {
+      redirectedRef.current = true;
+      goByRole();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session?.user?.id]);
 
   const goByRole = async () => {
     setAuthIndicator(true);
@@ -44,7 +55,7 @@ function Form() {
           <input className={inputCls} type="password" required placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
           <button disabled={busy} className={`${btnPrimary} w-full`}>{busy ? "Signing in…" : "Sign In"}</button>
         </form>
-        <button disabled={busy} onClick={async () => { setBusy(true); await authClient.signIn.social({ provider: "google", callbackURL: `${window.location.origin}/login` }); }} className="w-full mt-4 border border-orange-900/20 rounded-full py-2.5 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-white/10">Continue with Google</button>
+        <button disabled={busy} onClick={async () => { setBusy(true); await authClient.signIn.social({ provider: "google", callbackURL: `${window.location.origin}/dashboard` }); }} className="w-full mt-4 border border-orange-900/20 rounded-full py-2.5 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-white/10">Continue with Google</button>
         <p className="text-sm text-center mt-5 opacity-75">New here? <Link href="/signup" className="text-tomato font-semibold">Create an account</Link></p>
       </div>
     </div>

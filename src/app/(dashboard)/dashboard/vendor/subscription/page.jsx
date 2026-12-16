@@ -17,6 +17,11 @@ export default function Page() {
   return (
     <div className="max-w-3xl">
       <h1 className="font-display text-3xl font-extrabold">Subscription</h1>
+      <div className={`mt-5 border-2 border-ink dark:border-cream px-5 py-4 flex flex-wrap items-center gap-3 ${premium ? "bg-basil text-white" : "bg-saffron text-ink"}`}>
+        <Crown size={22} />
+        <p className="font-extrabold uppercase tracking-wide text-sm">Current membership: {premium ? "Premium" : "Free"}</p>
+        <p className="text-sm opacity-90">{premium ? "Unlimited menu items · Premium badge · Featured on homepage" : "Max 3 active menu items · Upgrade below for unlimited"}</p>
+      </div>
       <div className="grid md:grid-cols-2 gap-5 mt-6">
         <div className={`rounded-none border p-6 ${!premium ? "bg-white dark:bg-[#2c1a10] border-orange-900/15 ring-2 ring-tomato/40" : "bg-white dark:bg-[#2c1a10] border-orange-900/10 opacity-80"}`}>
           <h3 className="font-display text-xl font-bold">Free</h3>

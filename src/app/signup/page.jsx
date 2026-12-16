@@ -68,7 +68,7 @@ export default function Page() {
           </div>
           <button disabled={busy} className={`${btnPrimary} w-full`}>{busy ? "Creating account…" : "Create Account"}</button>
         </form>
-        <button disabled={busy} onClick={async () => { setBusy(true); await authClient.signIn.social({ provider: "google", callbackURL: `${window.location.origin}/dashboard/customer` }); }} className="w-full mt-4 border border-orange-900/20 rounded-full py-2.5 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-white/10">Continue with Google</button>
+        <button disabled={busy} onClick={async () => { setBusy(true); await authClient.signIn.social({ provider: "google", callbackURL: `${window.location.origin}/dashboard` }); }} className="w-full mt-4 border border-orange-900/20 rounded-full py-2.5 font-semibold text-sm hover:bg-orange-50 dark:hover:bg-white/10">Continue with Google</button>
         <p className="text-sm text-center mt-5 opacity-75">Already have an account? <Link href="/login" className="text-tomato font-semibold">Sign In</Link></p>
       </div>
     </div>
