@@ -12,7 +12,11 @@ export async function proxy(request) {
   if (user && (pathname === "/login" || pathname === "/signup")) {
     return NextResponse.redirect(new URL(ROLE_HOME[user.role] || "/dashboard/customer", request.url));
   }
-  if (!user) return NextResponse.redirect(new URL("/login", request.url));
+  if (!user) {
+    // Auth pages themselves must stay reachable when logged out
+    if (pathname === "/login" || pathname === "/signup") return NextResponse.next();
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
 
   // Role gate: typing another role's dashboard URL sends you to your own
   const p = request.nextUrl.pathname;
