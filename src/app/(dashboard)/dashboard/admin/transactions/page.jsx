@@ -6,7 +6,7 @@ import { Spinner, EmptyState, badgeCls } from "@/app/components/ui/controls";
 
 export default function Page() {
   const [txs, setTxs] = useState(null);
-  const load = () => api("/api/admin/transactions").then((d) => setTxs(d.transactions)).catch((e) => toast.error(e.message));
+  const load = () => { api("/api/admin/transactions").then((d) => setTxs(d.transactions)).catch((e) => toast.error(e.message)); };
   useEffect(load, []);
   const review = async (id, action) => {
     try { const d = await api(`/api/admin/transactions/${id}`, { method: "PATCH", body: JSON.stringify({ action }) }); toast.success(d.message); load(); }

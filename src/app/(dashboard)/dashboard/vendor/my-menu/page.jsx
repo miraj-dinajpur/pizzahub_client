@@ -7,7 +7,7 @@ import { Spinner, EmptyState, badgeCls, btnGhost, btnPrimary, inputCls } from "@
 export default function Page() {
   const [items, setItems] = useState(null);
   const [editing, setEditing] = useState(null);
-  const load = () => api("/api/menu/vendor/mine").then((d) => setItems(d.items)).catch((e) => toast.error(e.message));
+  const load = () => { api("/api/menu/vendor/mine").then((d) => setItems(d.items)).catch((e) => toast.error(e.message)); };
   useEffect(load, []);
 
   const [editFile, setEditFile] = useState(null);

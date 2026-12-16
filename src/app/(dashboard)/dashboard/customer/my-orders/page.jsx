@@ -8,7 +8,7 @@ import { Spinner, EmptyState, badgeCls } from "@/app/components/ui/controls";
 export default function Page() {
   const [orders, setOrders] = useState(null);
   const [expanded, setExpanded] = useState(null);
-  const load = () => api("/api/orders/my").then((d) => setOrders(d.orders)).catch((e) => toast.error(e.message));
+  const load = () => { api("/api/orders/my").then((d) => setOrders(d.orders)).catch((e) => toast.error(e.message)); };
   useEffect(load, []);
   const cancel = async (id) => {
     try { await api(`/api/orders/${id}/cancel`, { method: "PATCH" }); toast.success("Order cancelled"); load(); }

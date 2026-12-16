@@ -7,7 +7,7 @@ import { Spinner, EmptyState, badgeCls } from "@/app/components/ui/controls";
 export default function Page() {
   const [orders, setOrders] = useState(null);
   const [filter, setFilter] = useState("all");
-  const load = () => api("/api/orders/vendor/incoming").then((d) => setOrders(d.orders)).catch((e) => toast.error(e.message));
+  const load = () => { api("/api/orders/vendor/incoming").then((d) => setOrders(d.orders)).catch((e) => toast.error(e.message)); };
   useEffect(load, []);
   const act = async (id, status) => {
     try { await api(`/api/orders/vendor/${id}`, { method: "PATCH", body: JSON.stringify({ status }) }); toast.success(`Order ${status}`); load(); }
